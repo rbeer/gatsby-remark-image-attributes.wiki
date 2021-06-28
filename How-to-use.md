@@ -26,6 +26,8 @@ plugins: [
 ```
 ### gatsby-remark-images
 
+This setup is [used by the demo](https://github.com/rbeer/gatsby-remark-image-attributes-demo/blob/0788176a5dc61b565cff33c4af93f14652e7f1a1/gatsby-config.js#L32-L35).
+
 _gatsby-config.js_
 
 ```js
