@@ -24,6 +24,28 @@ plugins: [
   }
 ],
 ```
+
+```md
+                                                 ┌─────────── styleAttributes ───────────┐          reserved for image title
+                                                 │ ▼           ▼           ▼             │                ▼
+![satisfied](https://foomoji.com/satisfied.png '#width=32px;height=32px;position=absolute;lightbox=true;title=Image Title')
+                                                ▲                                             ▲
+                                            Leading #                                   dataAttribute
+```
+
+yields
+
+```html
+<img
+  src="https://foomoji.com/satisfied.png"
+  alt="satisfied"
+  title="Image Title"
+  style="width: 32px; height:32px; position: absolute;"
+  data-lightbox="true"
+  class="gatsby-img-attributes"
+/>
+```
+
 ### gatsby-remark-images
 
 This setup is [used by the demo](https://github.com/rbeer/gatsby-remark-image-attributes-demo/blob/0788176a5dc61b565cff33c4af93f14652e7f1a1/gatsby-config.js#L32-L35).
