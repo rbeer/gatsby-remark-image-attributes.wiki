@@ -114,36 +114,40 @@ Add `gatsby-remark-image-attributes` to [`options.gatsbyRemarkPlugins`](https://
 
 _gatsby-config.js_
 ```js
-{
-      resolve: "gatsby-plugin-mdx",
-      options: {
-        extensions: [".mdx", ".md"],
-        gatsbyRemarkPlugins: [
-          {
-            resolve: "gatsby-remark-copy-linked-files",
-            options: {
-              ignoreFileExtensions: ["png", "jpg", "jpeg"]
-            }
-          },
-          {
-            resolve: "gatsby-remark-images",
-            options: {
-              backgroundColor: "none",
-              disableBgImage: true,
-              linkImagesToOriginal: false
-            }
-          },
-          {
-            resolve: "gatsby-remark-image-attributes",
-            options: {
-              // dataAttributes: false
-            }
+plugins: [
+  {
+    resolve: "gatsby-plugin-mdx",
+    options: {
+      extensions: [".mdx", ".md"],
+      gatsbyRemarkPlugins: [
+        {
+          resolve: "gatsby-remark-copy-linked-files",
+          options: {
+            ignoreFileExtensions: ["png", "jpg", "jpeg"]
           }
-        ]
-      }
-    },
+        },
+        {
+          resolve: "gatsby-remark-images",
+          options: {
+            backgroundColor: "none",
+            disableBgImage: true,
+            linkImagesToOriginal: false
+          }
+        },
+        {
+          resolve: "gatsby-remark-image-attributes",
+          options: {
+            // dataAttributes: false
+          }
+        }
+      ]
+    }
+  }
+],
 ```
 
 ### Other plugins
 
 This plugin can generally handle already processed images (type: 'html'), as long as the node object contains a `url` field and the `value` an `<img>` or `<figure>` tag.
+
+Keep in mind that order of plugin declaration matters. Results of other plugins - like `gatsby-remark-images` - can only be wrapped, if this plugin is declared _after_ those other plugins.
